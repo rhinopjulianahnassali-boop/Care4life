@@ -1,0 +1,654 @@
+/*
+================================================================================================================
+                                    A. GLOBAL & TYPOGRAPHY STYLES
+================================================================================================================
+*/
+
+/* Apply a clean, modern box-sizing model universally for responsive design */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    /* SDG 3 Colors: Health, Vitality, and Growth */
+    --color-primary: #4CAF50; /* Green (Symbolizing Vitality/SDG 3) */
+    --color-secondary: #00BCD4; /* Cyan (Freshness, Clarity) */
+    --color-accent: #FF9800; /* Orange (Energy, Action) */
+    --color-dark: #2C3E50; /* Dark Blue (Professionalism, Trust) */
+    --color-light: #ECF0F1; /* Light Gray (Clean Background) */
+    --color-text: #34495E; /* Medium Dark Text */
+    --color-current: #E91E63; /* Pink/Red for current page link */
+
+    /* Font stack */
+    --font-stack: 'Helvetica Neue', Arial, sans-serif;
+
+    /* Spacing */
+    --spacing-md: 1.5rem;
+    --spacing-lg: 3rem;
+    
+    /* Animation speed for a 'snappy' feel */
+    --transition-speed: 0.25s;
+}
+
+body {
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-light); /* Light body background */
+    color: var(--color-text);
+    /* Smooth scrolling for anchor links */
+    scroll-behavior: smooth;
+}
+
+/* Headings: Clear hierarchy and style */
+h1, h2, h3, h4 {
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-dark);
+}
+
+h2 {
+    font-size: 2.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--color-primary);
+    display: inline-block; /* Only underline the text */
+}
+
+h3 {
+    font-size: 1.6rem;
+    color: var(--color-primary);
+}
+
+/* Paragraph and introductory text emphasis */
+.intro-paragraph, .section-intro, .form-note {
+    font-size: 1.15rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+}
+.intro-paragraph strong {
+    color: var(--color-dark);
+}
+
+/* Blockquote for mission statement */
+.mission-statement, .sdg-quote {
+    font-style: italic;
+    font-size: 1.3rem;
+    margin: 2rem auto;
+    padding: 1.5rem 2rem;
+    border-left: 6px solid var(--color-secondary);
+    background-color: #f7f7f7;
+    color: var(--color-dark);
+    max-width: 800px;
+}
+
+/*
+================================================================================================================
+                                    B. HEADER & NAVIGATION (UPDATED)
+================================================================================================================
+*/
+
+.site-header {
+    background-color: var(--color-dark);
+    color: white;
+    /* Adjusted padding top/bottom to accommodate the large logo */
+    padding: 1.8rem var(--spacing-lg); 
+    display: flex; 
+    justify-content: flex-start; 
+    align-items: center;
+    flex-wrap: wrap; 
+    position: sticky; 
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Container for Logo and Title */
+.header-brand {
+    display: flex;
+    align-items: center;
+    /* Ensure the brand area stays together */
+    white-space: nowrap; 
+}
+
+/* >>> SITE TITLE REINSTATED AND ADJUSTED FOR SPACE <<< */
+.site-title {
+    font-size: 1.4rem; /* Slightly reduced size to fit better next to the large logo */
+    margin: 0;
+    color: var(--color-secondary);
+    font-weight: 300;
+    /* The title is now visible again */
+    display: block; 
+}
+
+/* LOGO SIZE INCREASED */
+.header-logo {
+    height: 80px; 
+    width: auto;
+    margin-right: 20px; 
+    filter: invert(1) brightness(1.5);
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.5); 
+    border-radius: 5px;
+}
+
+/* Navigation Links Container */
+.nav-links {
+    margin-top: 0;
+    display: flex; 
+    align-items: center;
+    gap: 0.5rem; 
+    
+    /* CRITICAL: Pushes navigation to the far right */
+    margin-left: auto; 
+}
+
+/* SPACING FOR LINKS IMPROVED */
+.nav-link {
+    color: var(--color-light);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.75rem 1.25rem; 
+    border-radius: 5px;
+    transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+}
+
+/* Interactive Link States: Make links "alive" */
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-primary);
+    transform: translateY(-2px); 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.nav-link:active {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    transform: translateY(0); 
+}
+
+/* Current Page Indicator */
+.current-page {
+    color: var(--color-current) !important; 
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-current);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+.current-page:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/*
+================================================================================================================
+                                    C. MAIN CONTENT & LAYOUT
+================================================================================================================
+*/
+
+.page-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-md) 1rem;
+}
+
+/* Separator Line with style */
+.separator {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0));
+    margin: var(--spacing-md) 0;
+}
+
+/* Image Styling */
+.content-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    /* Transition for image focus/hover effect */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+.content-image:hover {
+    transform: scale(1.01);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.intro-banner-image {
+    max-height: 400px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.pillar-image, .subsection-image {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+/*
+================================================================================================================
+                                    D. FLEXIBLE & GRIDDED SECTIONS
+================================================================================================================
+*/
+
+/* --- Index Page: Four Pillars Grid --- */
+.pillar-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+    display: grid;
+    /* Responsive Grid: 4 columns on large screens, 2 on medium, 1 on small */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.pillar-item {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-top: 5px solid var(--color-primary);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    /* Interactive 'lift' effect on hover */
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.pillar-item:hover {
+    transform: translateY(-5px); /* Lift up */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-top-color: var(--color-secondary); /* Change border color to signify activation */
+}
+
+.pillar-item .pillar-image {
+    height: 150px;
+    object-fit: cover;
+}
+
+.pillar-action .action-link {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: white;
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* --- Index Page: Challenge Sections (Flexbox) --- */
+.challenge-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background-color: #fcfcfc;
+    padding: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    border-left: 5px solid var(--color-secondary);
+    border-radius: 5px;
+}
+
+.challenge-section .challenge-image {
+    min-width: 150px;
+    max-width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%; /* Circular images */
+    flex-shrink: 0; /* Prevents image from shrinking */
+}
+
+.challenge-section h3 {
+    margin-top: 0;
+    color: var(--color-dark);
+}
+
+/*
+================================================================================================================
+                                    E. LISTS, TABLES, & FORMS
+================================================================================================================
+*/
+
+/* General List Styling */
+ul, ol, dl {
+    margin-bottom: var(--spacing-md);
+    padding-left: 20px;
+}
+.mindfulness-list, .mood-boost-list, .support-signs-list, .hydration-tips {
+    list-style: disc;
+}
+.objective-list, .activity-targets {
+    list-style: decimal;
+}
+
+/* Interactive List Items (Make them clickable/engaging) */
+li {
+    padding: 0.5rem 0;
+}
+li:hover {
+    background-color: rgba(76, 175, 80, 0.05); /* Very light highlight on hover */
+    border-radius: 4px;
+}
+
+/* Definition Lists (Contact Info, Relationship Tips, Macronutrients) */
+.contact-list, .relationship-tips, .macro-list, .hygiene-list {
+    padding-left: 0;
+}
+
+.contact-type, .tip-term, .macro-term, .hygiene-term {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-accent);
+    margin-top: 1rem;
+    display: block;
+}
+
+.contact-detail, .tip-detail, .macro-detail, .hygiene-detail {
+    margin-left: 20px;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed rgba(52, 73, 94, 0.1);
+}
+
+.contact-email, .social-link {
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition-speed);
+}
+.contact-email:hover, .social-link:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+/* --- Social Media Links Section --- */
+.social-list {
+    list-style: none;
+    padding: 0;
+}
+.social-item {
+    border-left: 4px solid var(--color-primary);
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+    background-color: white;
+    transition: background-color 0.3s;
+}
+.social-item:hover {
+    background-color: #f0f8ff; /* Light blue on hover */
+    border-left-color: var(--color-secondary);
+}
+
+/* --- Tables --- */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0; /* Use padding for cell spacing */
+    margin: 1.5rem 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden; /* Ensures border-radius applies to corners */
+}
+
+.table-caption {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--color-dark);
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+thead th {
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 600;
+    border-bottom: none;
+}
+thead th:first-child { border-top-left-radius: 8px; }
+thead th:last-child { border-top-right-radius: 8px; }
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Interactive Table Rows */
+tbody tr:hover {
+    background-color: #e8f5e9; /* Light green hover effect */
+    cursor: default;
+}
+
+/* Specific styling for Stress vs. Burnout Table */
+.indicator-stress { color: var(--color-accent); font-weight: 600; }
+.indicator-burnout { color: var(--color-current); font-weight: 600; }
+
+/* Specific styling for Risk Factor Table */
+.risk-action a {
+    color: var(--color-secondary);
+    text-decoration: underline;
+    transition: color var(--transition-speed);
+}
+.risk-action a:hover {
+    color: var(--color-accent);
+}
+
+/* --- Forms (Contact Page) --- */
+.html-form {
+    background-color: white;
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--color-dark);
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+/* Interactive form elements: Make fields "alive" on focus */
+.form-input:focus, .form-textarea:focus {
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 8px rgba(0, 188, 212, 0.3); /* Soft glow */
+    outline: none; /* Remove default browser focus */
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* Submit Button (Even though it's decorative) */
+.submit-button {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1rem;
+    /* Transition for button effects */
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+/* Interactive Button States */
+.submit-button:hover {
+    background-color: #66BB6A; /* Slightly lighter green */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.submit-button:active {
+    background-color: #388E3C; /* Darker green for press effect */
+    transform: translateY(2px);
+}
+
+.form-disclaimer {
+    color: var(--color-current);
+    margin-top: 0.5rem;
+}
+
+/*
+================================================================================================================
+                                    F. FOOTER & ACTION CALLS
+================================================================================================================
+*/
+
+.action-call {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--color-light);
+    border-radius: 5px;
+    margin: var(--spacing-md) 0;
+}
+
+.action-link, .start-link, .footer-link {
+    color: var(--color-accent);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color var(--transition-speed), text-shadow var(--transition-speed);
+}
+
+/* Interactive link style for high-value action links */
+.action-link:hover, .start-link:hover, .footer-link:hover {
+    color: var(--color-current);
+    text-decoration: underline;
+    text-shadow: 0 0 5px rgba(233, 30, 99, 0.3); /* Subtle glow on hover */
+}
+
+.action-links-container {
+    text-align: center;
+    padding-bottom: 2rem;
+}
+
+.site-footer {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.site-footer .footer-link {
+    color: var(--color-secondary);
+}
+.site-footer .footer-link:hover {
+    color: var(--color-light);
+}
+
+/*
+================================================================================================================
+                                    G. MEDIA QUERIES (RESPONSIVENESS)
+================================================================================================================
+*/
+
+/* Tablet and smaller screens */
+@media (max-width: 950px) {
+    /* Allow the header elements to wrap naturally, but increase padding */
+    .site-header {
+        padding: 1.5rem var(--spacing-md); 
+        flex-wrap: wrap; 
+    }
+    
+    .header-brand {
+        /* Ensure the brand container takes up full width when wrapping */
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .site-title {
+        /* The title is visible, but we make it slightly smaller on smaller screens */
+        font-size: 1.3rem; 
+        text-align: left;
+    }
+    
+    /* LOGO ADJUSTMENT FOR TABLET */
+    .header-logo {
+        height: 60px; /* Reduced for better fit on tablet */
+        margin-right: 15px;
+    }
+
+    .nav-links {
+        /* Center the navigation links when they wrap to the next line */
+        width: 100%;
+        justify-content: center;
+        margin-left: 0; /* Override auto-margin */
+        flex-wrap: wrap; 
+    }
+    .nav-link {
+        padding: 0.5rem 0.75rem; 
+    }
+
+    /* Challenge section stacks content */
+    .challenge-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .challenge-section .challenge-image {
+        margin: 0.5rem auto;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+    h2 {
+        font-size: 1.8rem;
+    }
+    h3 {
+        font-size: 1.4rem;
+    }
+    
+    .header-brand {
+        flex-direction: column;
+    }
+
+    /* Stack logo and title vertically on the smallest screens */
+    .header-logo {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Force navigation to stack vertically for readability */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+    }
+    .nav-link {
+        display: block;
+        padding: 0.75rem;
+        border-radius: 0;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .current-page {
+        border-bottom: 2px solid var(--color-current) !important;
+    }
+    
+    /* Table overflow: essential for responsiveness */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap; /* Prevent content from wrapping inside cells */
+    }
+
+    /* Action links stack */
+    .action-links-container a {
+        display: block;
+        margin: 0.5rem 0;
+    }
+}
